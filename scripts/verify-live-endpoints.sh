@@ -121,10 +121,29 @@ verify_permanent_redirect() {
   local odyssey_destination="$2"
   local odyssey_label="$3"
 
-  if ! read_metrics "$odyssey_source" /dev/null; then
+  local odyssey_body
+  odyssey_body="$(mktemp)"
+
+  if ! read_metrics "$odyssey_source" "$odyssey_body"; then
+    rm -f "$odyssey_body"
     fail_check "${odyssey_label}: request failed for ${odyssey_source}"
     return
   fi
+
+  # Since Nov 24, 2026 the apex is DNS-only (no Cloudflare proxy), so GitHub Pages serves
+  # these legacy pages directly. Pages can't send a 301, so accept a 200 page that
+  # meta-refreshes to the destination and declares it as canonical.
+  if [[ "$ODYSSEY_STATUS" == '200' ]]; then
+    local odyssey_dest_path="${odyssey_destination%%\?*}"
+    odyssey_dest_path="/${odyssey_dest_path#*://*/}"
+    if grep -qiE '<meta[^>]+http-equiv="refresh"' "$odyssey_body" \
+      && grep -qiE "<link[^>]+rel=\"canonical\"[^>]+href=\"https://odysseysolutions\.co${odyssey_dest_path}\"" "$odyssey_body"; then
+      rm -f "$odyssey_body"
+      pass_check "${odyssey_label}: meta-refresh page with canonical ${odyssey_dest_path} (GitHub Pages fallback)"
+      return
+    fi
+  fi
+  rm -f "$odyssey_body"
 
   if [[ "$ODYSSEY_STATUS" != '301' && "$ODYSSEY_STATUS" != '308' ]]; then
     fail_check "${odyssey_label}: ${odyssey_source} returned ${ODYSSEY_STATUS}, expected 301 or 308"
