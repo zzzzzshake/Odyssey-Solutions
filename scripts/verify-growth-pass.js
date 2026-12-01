@@ -137,8 +137,8 @@ expect('resources/new-dental-office-it-setup-houston.html', /<h1>New Dental Offi
 expect('resources/new-dental-office-it-setup-houston.html', /dental-office-network-setup-houston\.html/, 'Dental setup link to network checklist');
 expect('resources/dental-office-network-setup-houston.html', /<title>Dental Office Network Setup in Houston \| New Office Checklist<\/title>/, 'Search Console informed dental network title');
 expect('resources/dental-office-network-setup-houston.html', /dental_network_to_dental_it/, 'Dental network service action');
-expect('healthcare-it-support-houston/index.html', /<title>Medical Practice and Healthcare IT Support in Houston<\/title>/, 'Search Console informed healthcare IT title');
-expect('healthcare-it-support-houston/index.html', /<meta name="description" content="IT support for Houston medical practices: help desk, Microsoft 365, networks, backups, cybersecurity, and EHR vendor coordination, on-site or remote\.">/, 'Search Console informed healthcare IT description');
+expect('healthcare-it-support-houston/index.html', /<title>Medical Practice IT Support in Houston: Same-Day On-Site \| Odyssey<\/title>/, 'Search Console informed healthcare IT title');
+expect('healthcare-it-support-houston/index.html', /<meta name="description" content="IT support for Houston medical practices at \$90 an hour: 6-minute average remote response, same-day on-site visits, EHR, HIPAA and backups\. \(832\) 713-8498\.">/, 'Search Console informed healthcare IT description');
 expect('healthcare-it-support-houston/index.html', /<h1>Medical Practice and Healthcare IT Support in Houston<\/h1>/, 'Search Console informed healthcare IT heading');
 expect('healthcare-it-support-houston/index.html', /href="tel:\+18327138498">Call \(832\) 713-8498<\/a>/, 'Healthcare IT hero phone action');
 expect('resources/new-medical-office-it-setup-houston.html', /href="ehr-it-support-houston-medical-practices\.html">EHR IT support for the medical practice<\/a>/, 'Medical office guide contextual path to EHR support guide');
