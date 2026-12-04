@@ -125,6 +125,8 @@ for (const absolutePath of htmlFiles) {
     if (!pattern.test(html)) fail(`${label} metadata is missing from ${relativePath}`);
   }
   if ((html.match(new RegExp(`googletagmanager\\.com/gtag/js\\?id=${measurementId}`, 'g')) || []).length !== 1) fail(`Expected one GA4 loader in ${relativePath}`);
+  // Bot filter (Dec 4, 2026): page_view is sent only after scroll/tap/key/mouse or 5 visible seconds.
+  if (!html.includes(`gtag("config","${measurementId}",{send_page_view:false})`) || !html.includes('gtag("event","page_view")')) fail(`GA4 human-only page_view gate missing in ${relativePath}`);
   if (/fonts\.(?:googleapis|gstatic)\.com/.test(html)) fail(`External Google Fonts request remains in ${relativePath}`);
   if ((html.match(new RegExp(`/site-header\\.css\\?v=${assetVersion}`, 'g')) || []).length !== 1) fail(`Expected one early shared-header stylesheet in ${relativePath}`);
   if (!html.includes('class="site-header source-site-header"')) fail(`Standard source header missing from ${relativePath}`);
