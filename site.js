@@ -366,7 +366,7 @@
         if (!response.ok) throw new Error('send failed');
         form.reset();
         button.textContent = 'Message sent';
-        status.textContent = 'Thank you. The Odyssey team will respond within one business day.';
+        status.textContent = form.getAttribute('data-success-message') || 'Thank you. The Odyssey team will respond within one business day.';
         if (typeof window.odysseyTrackConversion === 'function') {
           var leadDetails = {
             form_name: form.getAttribute('data-form-name') || 'contact_form'
